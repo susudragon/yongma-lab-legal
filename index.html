@@ -877,6 +877,10 @@
     if (writeUrl) setUrl(lang);
   }
 
+  // The head script runs before these tabs exist, so re-apply the resolved language now
+  // that the DOM is available (this is what keeps the active tab in sync on a cold ?lang= load).
+  window.__paint(document.documentElement.getAttribute('data-lang') || 'ko');
+
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
       select(tab.getAttribute('data-lang-btn'), true);
