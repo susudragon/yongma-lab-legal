@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보 처리방침 · YongMa Lab (용마랩)</title>
+<meta name="description" content="YongMa Lab(용마랩) 앱 시리즈 공통 개인정보 처리방침. 서버 없이 기기 안에서만 동작하는 앱의 데이터 처리, 권한, 광고, 결제, 삭제 정책을 안내합니다.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="YongMa Lab">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://susudragon.github.io/yongma-lab-legal/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23EA580C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FFF7ED'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<script>
+(function () {
+  var TITLES = {
+    ko: '개인정보 처리방침 · YongMa Lab (용마랩)',
+    en: 'Privacy Policy · YongMa Lab',
+    ja: 'プライバシーポリシー · YongMa Lab'
+  };
+  var DESCS = {
+    ko: 'YongMa Lab(용마랩) 앱 시리즈 공통 개인정보 처리방침. 서버 없이 기기 안에서만 동작하는 앱의 데이터 처리, 권한, 광고, 결제, 삭제 정책을 안내합니다.',
+    en: 'Privacy Policy for the YongMa Lab app series. How server-free apps handle data on your device, permissions, ads, purchases and deletion.',
+    ja: 'YongMa Lab アプリシリーズ共通のプライバシーポリシー。サーバーを使わないアプリのデータの取り扱い、権限、広告、購入、削除について説明します。'
+  };
+  function norm(v) {
+    if (!v) return null;
+    v = String(v).toLowerCase();
+    if (v.indexOf('ko') === 0) return 'ko';
+    if (v.indexOf('ja') === 0) return 'ja';
+    if (v.indexOf('en') === 0) return 'en';
+    return null;
+  }
+  function resolve() {
+    var m = /[?&]lang=([^&]*)/.exec(location.search);
+    var q = m ? norm(decodeURIComponent(m[1].replace(/\+/g, ' '))) : null;
+    if (q) return q;
+    try { var s = norm(localStorage.getItem('yongma-lang')); if (s) return s; } catch (e) {}
+    var list = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) { var n = norm(list[i]); if (n) return n; }
+    return 'en';
+  }
+  function paint(lang) {
+    var root = document.documentElement;
+    root.setAttribute('lang', lang);
+    root.setAttribute('data-lang', lang);
+    document.title = TITLES[lang];
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', DESCS[lang]);
+    var tabs = document.querySelectorAll('[role="tab"]');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-lang-btn') === lang;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].setAttribute('tabindex', on ? '0' : '-1');
+    }
+    try { localStorage.setItem('yongma-lang', lang); } catch (e) {}
+  }
+  window.__paint = paint;
+  paint(resolve());
+})();
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F2F4F6;
+    --bg-blur: rgba(242, 244, 246, .82);
+    --surface: #FFFFFF;
+    --sunken: #E7EAEE;
+    --line: #E5E8EB;
+    --text: #191F28;
+    --text2: #4E5968;
+    --text3: #626E7C;
+    --muted: #8B95A1;
+    --accent: #F97316;
+    --accent-deep: #EA580C;
+    --accent-text: #C2410C;
+    --accent-tint: #FFF7ED;
+    --shadow: 0 1px 2px rgba(17, 24, 39, .03), 0 10px 30px rgba(17, 24, 39, .045);
+    --radius: 24px;
+    --maxw: 720px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17171C;
+      --bg-blur: rgba(23, 23, 28, .84);
+      --surface: #202027;
+      --sunken: #1B1B21;
+      --line: #2E2E36;
+      --text: #F2F4F6;
+      --text2: #A1A1AA;
+      --text3: #8A8A94;
+      --muted: #6F6F78;
+      --accent: #FB923C;
+      --accent-deep: #F97316;
+      --accent-text: #FB923C;
+      --accent-tint: rgba(249, 115, 22, .16);
+      --shadow: none;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans KR", "Noto Sans JP", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.72;
+    letter-spacing: -0.012em;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[lang="ko"] body { font-family: "Noto Sans KR", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  html[lang="ja"] body { font-family: "Noto Sans JP", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  html[lang="en"] body { font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+
+  a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 18px 56px; }
+
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    max-width: var(--maxw); margin: 0 auto; padding: 12px 18px;
+    background: var(--bg-blur);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 14.5px; letter-spacing: -0.02em; }
+  .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; flex: none; }
+  .brand .brand-sub { color: var(--text3); font-weight: 500; font-size: 12.5px; }
+
+  .tabs { display: inline-flex; gap: 2px; padding: 3px; background: var(--sunken); border-radius: 999px; }
+  .tabs button {
+    appearance: none; border: 0; background: transparent; color: var(--text3);
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+    padding: 7px 14px; min-height: 34px; border-radius: 999px; cursor: pointer;
+    transition: background .16s ease, color .16s ease;
+  }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(17, 24, 39, .10); }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    margin: 12px 0;
+    box-shadow: var(--shadow);
+  }
+
+  .hero { padding: 32px 26px 28px; }
+  .eyebrow {
+    display: inline-block; margin: 0 0 14px; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-tint); color: var(--accent-text);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em;
+  }
+  h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.22; font-weight: 700; letter-spacing: -0.04em; }
+  .lede { margin: 0 0 18px; color: var(--text2); font-size: 15.5px; line-height: 1.65; }
+  .meta-line { margin: 0 0 20px; color: var(--text3); font-size: 13px; }
+  .keypoints { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .keypoints li { position: relative; padding-left: 18px; color: var(--text); font-size: 14.5px; line-height: 1.6; }
+  .keypoints li::before {
+    content: ""; position: absolute; left: 2px; top: 9px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent-deep);
+  }
+
+  .toc { padding: 18px 20px; }
+  .toc p { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--text3); letter-spacing: 0.02em; text-transform: uppercase; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc a {
+    display: inline-block; padding: 5px 10px; border-radius: 8px; background: var(--sunken);
+    color: var(--text2); text-decoration: none; font-size: 12.5px; font-weight: 500;
+  }
+  .toc a:hover { color: var(--text); }
+
+  .doc { display: none; }
+  html[data-lang="ko"] .doc[data-lang="ko"],
+  html[data-lang="ja"] .doc[data-lang="ja"],
+  html[data-lang="en"] .doc[data-lang="en"] { display: block; }
+
+  section.card { scroll-margin-top: 76px; }
+  h2 {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    margin: 0 0 12px; font-size: 17px; line-height: 1.4; font-weight: 700; letter-spacing: -0.03em;
+  }
+  h2 .num {
+    flex: none; padding: 2px 7px; border-radius: 6px; background: var(--sunken);
+    color: var(--text3); font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em;
+  }
+  h3 { margin: 20px 0 8px; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  p { margin: 0 0 12px; }
+  p:last-child, ul:last-child { margin-bottom: 0; }
+  section.card > p, section.card > ul, section.card > .perms { color: var(--text); font-size: 14.5px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 0 0 7px; }
+  li::marker { color: var(--text3); }
+  strong { font-weight: 700; }
+  .note {
+    margin: 16px 0 0; padding: 12px 14px; border-radius: 14px;
+    background: var(--sunken); color: var(--text2); font-size: 13.5px; line-height: 1.6;
+  }
+  .note strong { color: var(--text); }
+
+  .perms { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .perms li { margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+  .perms li:first-child { border-top: 0; padding-top: 2px; }
+  .perm-name { margin: 0 0 3px; font-weight: 700; font-size: 14px; color: var(--text); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .perm-code { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: 0.01em; }
+  .perm-use { margin: 0 0 2px; font-size: 14px; color: var(--text); }
+  .perm-deny { margin: 0; font-size: 13px; color: var(--text3); }
+
+  .linkbox { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--accent-tint); }
+  .linkbox p { margin: 0 0 6px; font-size: 13px; color: var(--text2); }
+  .linkbox p:last-child { margin-bottom: 0; }
+  .linkbox a { font-weight: 600; }
+
+  .contact {
+    display: grid; gap: 4px; margin-top: 6px;
+  }
+  .contact .who { font-weight: 700; font-size: 15px; }
+  .contact .mail { font-size: 14.5px; }
+
+  footer.foot {
+    max-width: var(--maxw); margin: 8px auto 0; padding: 18px 18px 8px;
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    color: var(--text3); font-size: 12px;
+  }
+  footer.foot a { color: var(--text3); }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0; padding: 10px 14px; background: var(--surface);
+    border-radius: 10px; font-weight: 700; z-index: 40;
+  }
+  .skip:focus { left: 12px; top: 12px; }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 0 12px 44px; }
+    .top { padding: 10px 12px; }
+    .card { padding: 22px 18px; border-radius: 20px; }
+    .hero { padding: 26px 20px 24px; }
+    h1 { font-size: 26px; }
+    .lede { font-size: 15px; }
+    .brand .brand-sub { display: none; }
+    .tabs button { padding: 7px 11px; font-size: 12.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+
+  @media print {
+    :root { --bg: #fff; --surface: #fff; --shadow: none; }
+    body { background: #fff; color: #000; font-size: 11.5pt; }
+    .top, .toc, footer.foot, .skip { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; margin: 8px 0; }
+    html[data-lang] .doc { display: none !important; }
+    html[data-lang="ko"] .doc[data-lang="ko"],
+    html[data-lang="ja"] .doc[data-lang="ja"],
+    html[data-lang="en"] .doc[data-lang="en"] { display: block !important; }
+    a { color: #000; text-decoration: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; }
+  }
+  @media (prefers-color-scheme: dark) and print {
+    :root { --bg: #fff; --surface: #fff; --text: #000; --text2: #222; --text3: #444; --line: #ddd; --sunken: #f4f4f4; --accent-tint: #f7f7f7; --accent-text: #000; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기 / Skip to content / 本文へ</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="YongMa Lab">
+    <span class="dot" aria-hidden="true"></span>
+    <span>YongMa Lab</span>
+    <span class="brand-sub" lang="ko">용마랩</span>
+  </a>
+  <div class="tabs" role="tablist" aria-label="Language / 언어 / 言語">
+    <button type="button" role="tab" id="tab-ko" data-lang-btn="ko" aria-controls="doc-ko" aria-selected="true" tabindex="0">한국어</button>
+    <button type="button" role="tab" id="tab-en" data-lang-btn="en" aria-controls="doc-en" aria-selected="false" tabindex="-1">English</button>
+    <button type="button" role="tab" id="tab-ja" data-lang-btn="ja" aria-controls="doc-ja" aria-selected="false" tabindex="-1">日本語</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- ============================ 한국어 ============================ -->
+  <article class="doc" data-lang="ko" lang="ko" id="doc-ko" role="tabpanel" aria-labelledby="tab-ko">
+
+    <div class="card hero">
+      <p class="eyebrow">YongMa Lab · 앱 시리즈 공통</p>
+      <h1>개인정보 처리방침</h1>
+      <p class="lede">용마랩의 앱은 서버를 쓰지 않습니다. 회원가입도 로그인도 없습니다. 녹음·사진·메모는 오직 사용자의 기기 안에만 저장되고, 개발자는 그것을 볼 수 없습니다.</p>
+      <p class="meta-line">시행일 2026년 12월 1일 · 최초 제정</p>
+      <ul class="keypoints">
+        <li><strong>계정도 서버도 없습니다.</strong> 이름·이메일·전화번호를 요구하지 않고, 사용자가 만든 내용을 개발자에게 보내지 않습니다.</li>
+        <li><strong>데이터는 기기 안에만.</strong> 음성 녹음·전사·사진·메모는 사용자 기기에 저장되며 개발자는 열람할 수 없습니다.</li>
+        <li><strong>광고와 결제만 Google이.</strong> 무료 버전의 광고는 Google AdMob, 유료 구매는 Google Play가 처리합니다.</li>
+      </ul>
+    </div>
+
+    <nav class="card toc" aria-label="목차">
+      <p>목차</p>
+      <ol>
+        <li><a href="#ko-1">01 개요</a></li>
+        <li><a href="#ko-2">02 수집하지 않는 정보</a></li>
+        <li><a href="#ko-3">03 기기에만 저장되는 데이터</a></li>
+        <li><a href="#ko-4">04 외부 앱으로 보내기</a></li>
+        <li><a href="#ko-5">05 선택 기능: 본인 AI 키</a></li>
+        <li><a href="#ko-6">06 앱이 요청하는 권한</a></li>
+        <li><a href="#ko-7">07 광고(AdMob)</a></li>
+        <li><a href="#ko-8">08 결제(Google Play)</a></li>
+        <li><a href="#ko-9">09 보관과 삭제</a></li>
+        <li><a href="#ko-10">10 아동의 개인정보</a></li>
+        <li><a href="#ko-11">11 이용자의 권리</a></li>
+        <li><a href="#ko-12">12 방침의 변경</a></li>
+        <li><a href="#ko-13">13 문의</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="ko-1">
+      <h2><span class="num">01</span> 개요</h2>
+      <p>용마랩(이하 “개발자”)은 Google Play에서 앱 시리즈(1~6번)를 배포합니다. 이 방침은 그 앱들이 사용자의 정보를 어떻게 다루는지 설명하며, 시리즈의 모든 앱에 공통으로 적용됩니다.</p>
+      <p>원칙은 하나입니다. <strong>사용자의 데이터는 사용자의 기기를 떠나지 않습니다.</strong> 앱은 사용자의 기기 안에서 계산하고 저장하며, 개발자는 그 내용을 수집하지도, 전송받지도 않습니다.</p>
+    </section>
+
+    <section class="card" id="ko-2">
+      <h2><span class="num">02</span> 개발자가 수집하지 않는 정보</h2>
+      <ul>
+        <li><strong>계정이 없습니다.</strong> 회원가입·로그인 절차가 없고, 이름·이메일·전화번호를 요구하지 않습니다.</li>
+        <li><strong>서버가 없습니다.</strong> 사용자가 만든 녹음·전사·메모·사진을 개발자나 개발자의 서버로 보내지 않습니다.</li>
+        <li><strong>분석 도구를 쓰지 않습니다.</strong> 사용 습관을 수집하는 자체 분석 서버나 추적 SDK를 두지 않습니다.</li>
+      </ul>
+      <p class="note">예외는 광고와 결제입니다. 이 둘은 Google이 처리하며, 아래 <strong>07 광고</strong>와 <strong>08 결제</strong>에서 자세히 설명합니다.</p>
+    </section>
+
+    <section class="card" id="ko-3">
+      <h2><span class="num">03</span> 기기에만 저장되는 데이터</h2>
+      <p>앱에서 만들어지는 다음 데이터는 사용자 기기의 앱 전용 저장 공간에만 남습니다.</p>
+      <ul>
+        <li>음성 녹음과 기기 안에서 만들어진 전사(받아쓰기) 텍스트, 회의 메모</li>
+        <li>촬영한 사진과 그에 붙은 정보(촬영 시각, 메모, 현장 표시 등)</li>
+        <li>앱 설정과 기기 안의 사용 기록(오늘 몇 회 녹음했는지 등)</li>
+      </ul>
+      <p>이 데이터는 자동으로 기기 밖으로 전송되지 않으며, 개발자는 이를 열람할 수 있는 권한이나 통로를 갖지 않습니다. 백업을 내보내는 경우에는 사용자가 직접 고른 위치(예: 내 파일, Google Drive)에 저장되고, 그 파일의 관리 책임은 사용자와 해당 서비스에 있습니다.</p>
+    </section>
+
+    <section class="card" id="ko-4">
+      <h2><span class="num">04</span> 외부 앱으로 보내기 — 사용자가 실행할 때만</h2>
+      <p>미팅로그 등 일부 앱에는 “AI 앱으로 보내기” 기능이 있습니다. 사용자가 이 버튼이나 공유를 직접 눌렀을 때만, 운영체제의 공유 기능을 통해 텍스트·파일이 사용자가 고른 다른 앱(클로드, 챗GPT, 제미나이, 카카오톡, 슬랙 등)으로 전달됩니다.</p>
+      <ul>
+        <li>전달 여부와 대상은 전적으로 사용자가 정합니다. 앱이 대신 자동으로 보내는 일은 없습니다.</li>
+        <li>넘겨받은 앱에서의 처리에는 그 서비스의 개인정보 처리방침이 적용됩니다.</li>
+        <li>전달을 원하지 않으면 버튼을 누르지 않으면 되고, 앱의 다른 기능은 모두 그대로 동작합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ko-5">
+      <h2><span class="num">05</span> 일부 앱의 선택 기능 — 사용자 본인의 AI 키</h2>
+      <p>미팅로그에는 사용자가 원할 때만 켜는 선택 기능이 있습니다. 사용자가 자신의 Google Gemini API 키를 직접 입력하고, 해당 회의의 전사 텍스트 전송에 동의한 경우에만 그 텍스트가 Google의 API로 전송됩니다.</p>
+      <ul>
+        <li>키는 기기의 보안 저장소(Android Keystore · iOS Keychain)에 보관되며, 개발자는 키도 전송 내용도 볼 수 없습니다.</li>
+        <li>이 기능을 켜지 않아도 앱의 기본 기능은 모두 동작합니다.</li>
+        <li>Google의 무료 등급은 입력 데이터를 서비스 개선에 사용할 수 있습니다. 앱은 전송 전에 이 사실을 알리고 동의를 받습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ko-6">
+      <h2><span class="num">06</span> 앱이 요청하는 권한</h2>
+      <ul class="perms">
+        <li>
+          <p class="perm-name">마이크 <span class="perm-code">RECORD_AUDIO</span></p>
+          <p class="perm-use">음성을 녹음하고, 기기 안에서 글로 바꿉니다.</p>
+          <p class="perm-deny">거부하면 녹음·전사 기능만 쓸 수 없고 나머지 기능은 그대로 동작합니다.</p>
+        </li>
+        <li>
+          <p class="perm-name">알림 · 포그라운드 서비스 <span class="perm-code">POST_NOTIFICATIONS · FOREGROUND_SERVICE</span></p>
+          <p class="perm-use">화면을 꺼도 녹음이 이어지도록 유지하고, 녹음 중이라는 사실을 상단 알림으로 계속 알립니다.</p>
+          <p class="perm-deny">거부하면 화면이 꺼질 때 녹음이 중단될 수 있습니다. 녹음 중에는 알림을 끄지 않습니다.</p>
+        </li>
+        <li>
+          <p class="perm-name">카메라 <span class="perm-code">CAMERA</span></p>
+          <p class="perm-use">촬영 앱에서만 사용합니다. 촬영한 사진은 앱 전용 공간에 저장됩니다.</p>
+          <p class="perm-deny">거부하면 촬영 기능만 쓸 수 없고 나머지 기능은 그대로 동작합니다.</p>
+        </li>
+        <li>
+          <p class="perm-name">사진 · 저장소 <span class="perm-code">READ_MEDIA_IMAGES · SAF</span></p>
+          <p class="perm-use">사진 불러오기, 백업 내보내기·가져오기처럼 사용자가 직접 요청할 때만 접근합니다.</p>
+          <p class="perm-deny">거부해도 앱 안에서 새로 만든 데이터는 그대로 저장되고 사용할 수 있습니다.</p>
+        </li>
+        <li>
+          <p class="perm-name">위치(선택) <span class="perm-code">ACCESS_FINE_LOCATION</span></p>
+          <p class="perm-use">현장 사진에 위치를 남기는 앱에서만, 사용자가 켤 때만 사용합니다.</p>
+          <p class="perm-deny">거부하거나 끄면 사진에 위치가 표시되지 않을 뿐, 다른 기능은 그대로 동작합니다.</p>
+        </li>
+      </ul>
+      <p class="note">권한은 Android 설정의 <strong>앱 &gt; 권한</strong>에서 언제든 철회할 수 있습니다. 철회하면 해당 기능만 멈추고, 이미 기기에 저장된 데이터는 지워지지 않습니다.</p>
+    </section>
+
+    <section class="card" id="ko-7">
+      <h2><span class="num">07</span> 광고 — Google AdMob</h2>
+      <p>무료 버전에는 Google AdMob 광고가 표시됩니다. 광고를 제공하고 성과를 측정하기 위해 Google은 다음 정보를 수집·이용할 수 있습니다.</p>
+      <ul>
+        <li>광고 ID(AAID)와 기기 정보</li>
+        <li>앱 내 상호작용 정보(광고 노출·클릭 등)와 진단 정보</li>
+        <li>IP 주소에 기반한 대략적인 위치</li>
+      </ul>
+      <p>사용자가 만든 녹음·전사·사진·메모는 광고에 사용되지 않으며 Google에 전달되지 않습니다. 광고는 회의가 끝나고 저장이 완료된 뒤 첫 열람 때 한 번 표시되며, 녹음 중이나 앱을 켜고 끄는 순간에는 표시하지 않습니다.</p>
+      <div class="linkbox">
+        <p>Google의 처리 방식은 아래 문서에서 확인할 수 있습니다.</p>
+        <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></p>
+        <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google이 파트너 사이트·앱의 정보를 사용하는 방법</a></p>
+      </div>
+      <p class="note">기기 설정에서 <strong>광고 ID 재설정</strong> 또는 <strong>맞춤 광고 끄기</strong>를 할 수 있습니다(Android: 설정 &gt; Google &gt; 광고). 유료로 전환하면 앱은 광고를 요청하지 않습니다.</p>
+    </section>
+
+    <section class="card" id="ko-8">
+      <h2><span class="num">08</span> 결제 — Google Play</h2>
+      <p>유료 기능(“무제한 패스” 등)은 Google Play 인앱 결제로 처리됩니다. 카드번호와 결제 수단 정보는 Google이 처리하며, 개발자는 이를 수집하거나 보관하지 않습니다.</p>
+      <ul>
+        <li>구매 내역은 사용자의 Google Play 계정에 남습니다.</li>
+        <li>앱을 지웠다 다시 설치해도 “구매 복원”으로 되살릴 수 있습니다.</li>
+        <li>환불은 Google Play의 정책과 절차를 따릅니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ko-9">
+      <h2><span class="num">09</span> 보관 기간과 삭제</h2>
+      <ul>
+        <li>데이터가 기기에만 있으므로, 보관 기간도 사용자가 정합니다.</li>
+        <li>앱 안에서 항목을 삭제하거나 앱을 삭제(제거)하면 그 즉시 기기에서 영구히 삭제됩니다.</li>
+        <li>개발자 쪽에는 삭제를 요청할 계정도, 서버에 남은 사본도 없습니다.</li>
+        <li>백업 파일을 내보낸 경우 그 파일은 사용자가 직접 지워야 합니다.</li>
+        <li>광고·구매와 관련된 정보는 Google의 정책에 따라 Google이 보관합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ko-10">
+      <h2><span class="num">10</span> 아동의 개인정보</h2>
+      <p>이 앱들은 만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 계정과 서버가 없으므로 아동이 입력한 내용은 그 기기 안에만 남고 개발자에게 전달되지 않습니다.</p>
+      <p>보호자가 기기의 데이터를 지우려면 앱 안의 삭제 기능을 쓰거나 앱을 삭제하면 됩니다. 그 밖에 궁금한 점은 아래 문의처로 연락 주세요.</p>
+    </section>
+
+    <section class="card" id="ko-11">
+      <h2><span class="num">11</span> 이용자의 권리</h2>
+      <p>사용자는 언제든지 자신의 데이터를 확인하고, 내보내고, 삭제할 수 있습니다. 모두 기기 안에서 직접 하실 수 있습니다. 개발자는 사용자의 데이터를 보관하지 않으므로 별도의 열람·정정 요청 절차가 없습니다.</p>
+      <p>앱의 동작이나 이 방침에 대해 설명이 필요하면 아래 문의처로 연락 주세요.</p>
+    </section>
+
+    <section class="card" id="ko-12">
+      <h2><span class="num">12</span> 방침의 변경과 시행일</h2>
+      <ul>
+        <li>이 방침이 바뀌면 이 페이지에 새 내용과 시행일을 게시합니다.</li>
+        <li>사용자에게 중요한 변경은 앱 업데이트 안내에서도 알립니다.</li>
+        <li>시행일: <span>2026년 12월 1일</span> · 이전 버전: 없음(최초 제정)</li>
+      </ul>
+      <p class="note">이 페이지는 한 주소에서 한국어·영어·일본어를 제공합니다. 주소 뒤에 <strong>?lang=en</strong> 또는 <strong>?lang=ja</strong>를 붙이면 해당 언어로 바로 열립니다.</p>
+    </section>
+
+    <section class="card" id="ko-13">
+      <h2><span class="num">13</span> 문의</h2>
+      <div class="contact">
+        <p class="who">YongMa Lab (용마랩)</p>
+        <p class="mail">이메일: <a href="mailto:lazyinvesting@naver.com">lazyinvesting@naver.com</a></p>
+      </div>
+      <p class="note">문의하실 때 앱 이름을 함께 적어 주시면 더 빠르게 확인해 드릴 수 있습니다.</p>
+    </section>
+
+  </article>
+
+  <!-- ============================ English ============================ -->
+  <article class="doc" data-lang="en" lang="en" id="doc-en" role="tabpanel" aria-labelledby="tab-en">
+
+    <div class="card hero">
+      <p class="eyebrow">YongMa Lab · Common to the app series</p>
+      <h1>Privacy Policy</h1>
+      <p class="lede">YongMa Lab apps run without a server. There is no sign-up and no login. Your recordings, photos and notes stay on your device, and the developer cannot see them.</p>
+      <p class="meta-line">Effective December 1, 2026 · First version</p>
+      <ul class="keypoints">
+        <li><strong>No account, no server.</strong> We do not ask for your name, email address or phone number, and nothing you create is sent to us.</li>
+        <li><strong>Your data stays on your device.</strong> Recordings, transcripts, photos and notes are stored on your phone; the developer has no access to them.</li>
+        <li><strong>Only ads and purchases involve Google.</strong> Free versions show ads through Google AdMob, and paid purchases are handled by Google Play.</li>
+      </ul>
+    </div>
+
+    <nav class="card toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#en-1">01 Overview</a></li>
+        <li><a href="#en-2">02 What we do not collect</a></li>
+        <li><a href="#en-3">03 Data stored only on your device</a></li>
+        <li><a href="#en-4">04 Sending to other apps</a></li>
+        <li><a href="#en-5">05 Optional: your own AI key</a></li>
+        <li><a href="#en-6">06 Permissions</a></li>
+        <li><a href="#en-7">07 Advertising (AdMob)</a></li>
+        <li><a href="#en-8">08 Purchases (Google Play)</a></li>
+        <li><a href="#en-9">09 Retention and deletion</a></li>
+        <li><a href="#en-10">10 Children’s privacy</a></li>
+        <li><a href="#en-11">11 Your rights</a></li>
+        <li><a href="#en-12">12 Changes to this policy</a></li>
+        <li><a href="#en-13">13 Contact</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="en-1">
+      <h2><span class="num">01</span> Overview</h2>
+      <p>YongMa Lab (“we”, “the developer”) publishes a series of apps (apps 1–6) on Google Play. This policy explains how those apps handle your information and applies to every app in the series.</p>
+      <p>It rests on a single rule: <strong>your data does not leave your device.</strong> The apps compute and store everything on your phone, and the developer neither collects nor receives what you create.</p>
+    </section>
+
+    <section class="card" id="en-2">
+      <h2><span class="num">02</span> What we do not collect</h2>
+      <ul>
+        <li><strong>No account.</strong> There is no sign-up or login, and we do not ask for your name, email address or phone number.</li>
+        <li><strong>No server.</strong> Recordings, transcripts, notes and photos you create are not sent to the developer or to any developer server.</li>
+        <li><strong>No analytics of our own.</strong> We run no usage-tracking server or tracking SDK.</li>
+      </ul>
+      <p class="note">The only exceptions are advertising and purchases, both handled by Google and described in <strong>07 Advertising</strong> and <strong>08 Purchases</strong> below.</p>
+    </section>
+
+    <section class="card" id="en-3">
+      <h2><span class="num">03</span> Data stored only on your device</h2>
+      <p>The following data stays in the app’s private storage on your device.</p>
+      <ul>
+        <li>Voice recordings, transcripts produced on the device, and meeting notes</li>
+        <li>Photos you take, together with details attached to them (time, memo, on-site label)</li>
+        <li>App settings and on-device usage counts (for example, how many recordings you made today)</li>
+      </ul>
+      <p>None of it is uploaded automatically, and the developer has no permission or channel to read it. If you export a backup, the file is written to the location you choose (for example Files or Google Drive), and that file is then in your hands and subject to that service’s terms.</p>
+    </section>
+
+    <section class="card" id="en-4">
+      <h2><span class="num">04</span> Sending to other apps — only when you do it</h2>
+      <p>Some apps, such as MeetLog, offer a “Send to AI app” action. Only when you tap that button or the share control does the operating system hand text or a file to another app you pick (Claude, ChatGPT, Gemini, KakaoTalk, Slack, and so on).</p>
+      <ul>
+        <li>Whether to share, and with whom, is entirely your choice. The apps never send anything on their own.</li>
+        <li>Once another app receives the content, that service’s own privacy policy applies to it.</li>
+        <li>If you would rather not share, simply don’t tap the button; every other feature keeps working.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-5">
+      <h2><span class="num">05</span> Optional feature in some apps — your own AI key</h2>
+      <p>MeetLog includes an optional feature you can turn on. Only if you enter your own Google Gemini API key and agree to send a meeting’s transcript is that text sent to Google’s API.</p>
+      <ul>
+        <li>The key is kept in the device’s secure storage (Android Keystore · iOS Keychain). The developer can see neither the key nor the transmitted text.</li>
+        <li>Every basic feature of the app works without turning this on.</li>
+        <li>Google’s free tier may use input data to improve its services. The app tells you this and asks for your consent before sending.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-6">
+      <h2><span class="num">06</span> Permissions the apps request</h2>
+      <ul class="perms">
+        <li>
+          <p class="perm-name">Microphone <span class="perm-code">RECORD_AUDIO</span></p>
+          <p class="perm-use">Records audio and turns it into text on the device.</p>
+          <p class="perm-deny">If denied, only recording and transcription are unavailable; everything else works.</p>
+        </li>
+        <li>
+          <p class="perm-name">Notifications · foreground service <span class="perm-code">POST_NOTIFICATIONS · FOREGROUND_SERVICE</span></p>
+          <p class="perm-use">Keeps recording alive when the screen is off and keeps a notification visible so you always know when recording is running.</p>
+          <p class="perm-deny">If denied, recording may stop when the screen turns off. The notification stays visible while recording.</p>
+        </li>
+        <li>
+          <p class="perm-name">Camera <span class="perm-code">CAMERA</span></p>
+          <p class="perm-use">Used only by the camera apps. Photos are saved in the app’s own storage.</p>
+          <p class="perm-deny">If denied, only the camera feature is unavailable; everything else works.</p>
+        </li>
+        <li>
+          <p class="perm-name">Photos · storage <span class="perm-code">READ_MEDIA_IMAGES · SAF</span></p>
+          <p class="perm-use">Used only when you ask to import a photo or to export or import a backup.</p>
+          <p class="perm-deny">If denied, data created inside the app is still saved and usable.</p>
+        </li>
+        <li>
+          <p class="perm-name">Location (optional) <span class="perm-code">ACCESS_FINE_LOCATION</span></p>
+          <p class="perm-use">Only in the app that can stamp a location onto on-site photos, and only while you keep it on.</p>
+          <p class="perm-deny">If denied or off, photos simply carry no location; other features are unaffected.</p>
+        </li>
+      </ul>
+      <p class="note">You can withdraw any permission at any time in Android settings under <strong>Apps &gt; Permissions</strong>. Withdrawing stops that feature only; data already saved on the device is not deleted.</p>
+    </section>
+
+    <section class="card" id="en-7">
+      <h2><span class="num">07</span> Advertising — Google AdMob</h2>
+      <p>Free versions display Google AdMob ads. To serve and measure them, Google may collect and use:</p>
+      <ul>
+        <li>the advertising ID (AAID) and device information;</li>
+        <li>app interaction data (ad impressions and clicks) and diagnostics;</li>
+        <li>approximate location derived from the IP address.</li>
+      </ul>
+      <p>Your recordings, transcripts, photos and notes are never used for advertising or passed to Google for it. An ad appears once, after a meeting has ended and been saved, when you first open it — not while recording and not when the app starts or closes.</p>
+      <div class="linkbox">
+        <p>How Google handles this data is described here:</p>
+        <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></p>
+        <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a></p>
+      </div>
+      <p class="note">You can reset your advertising ID or opt out of personalized ads in device settings (Android: Settings &gt; Google &gt; Ads). If you upgrade, the app does not request ads.</p>
+    </section>
+
+    <section class="card" id="en-8">
+      <h2><span class="num">08</span> Purchases — Google Play</h2>
+      <p>Paid features (such as the Unlimited Pass) are processed by Google Play in-app billing. Google handles card and payment details; the developer neither collects nor stores them.</p>
+      <ul>
+        <li>Purchase history stays with your Google Play account.</li>
+        <li>After reinstalling, “Restore purchase” brings it back.</li>
+        <li>Refunds follow Google Play’s policy and process.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-9">
+      <h2><span class="num">09</span> Retention and deletion</h2>
+      <ul>
+        <li>Because the data lives only on your device, you decide how long it stays.</li>
+        <li>Delete an item in the app, or uninstall the app, and it is permanently removed from the device immediately.</li>
+        <li>There is no account to delete and no server copy on our side.</li>
+        <li>If you exported a backup file, delete that file yourself.</li>
+        <li>Advertising and purchase records are retained by Google under its own policies.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="en-10">
+      <h2><span class="num">10</span> Children’s privacy</h2>
+      <p>The apps are not primarily directed to children under 14, and we do not knowingly collect personal data from children. With no account and no server, anything a child enters stays on that device and is never sent to the developer.</p>
+      <p>A guardian can remove data with the in-app delete function or by uninstalling the app. For anything else, please use the contact below.</p>
+    </section>
+
+    <section class="card" id="en-11">
+      <h2><span class="num">11</span> Your rights</h2>
+      <p>You can view, export and delete your data at any time, entirely on your device. Because we hold none of your data, there is no separate access-request procedure. If you need an explanation of how an app behaves or of this policy, contact us below.</p>
+    </section>
+
+    <section class="card" id="en-12">
+      <h2><span class="num">12</span> Changes to this policy</h2>
+      <ul>
+        <li>If this policy changes, we post the new text and effective date on this page.</li>
+        <li>Significant changes are also noted in app update information.</li>
+        <li>Effective date: <span>December 1, 2026</span> · Previous versions: none (first version)</li>
+      </ul>
+      <p class="note">This page serves Korean, English and Japanese at one address. Add <strong>?lang=ko</strong> or <strong>?lang=ja</strong> to open it directly in that language.</p>
+    </section>
+
+    <section class="card" id="en-13">
+      <h2><span class="num">13</span> Contact</h2>
+      <div class="contact">
+        <p class="who">YongMa Lab</p>
+        <p class="mail">Email: <a href="mailto:lazyinvesting@naver.com">lazyinvesting@naver.com</a></p>
+      </div>
+      <p class="note">Including the app name in your message helps us check it faster.</p>
+    </section>
+
+  </article>
+
+  <!-- ============================ 日本語 ============================ -->
+  <article class="doc" data-lang="ja" lang="ja" id="doc-ja" role="tabpanel" aria-labelledby="tab-ja">
+
+    <div class="card hero">
+      <p class="eyebrow">YongMa Lab · アプリシリーズ共通</p>
+      <h1>プライバシーポリシー</h1>
+      <p class="lede">YongMa Lab のアプリはサーバーを使いません。会員登録もログインもありません。録音・写真・メモは端末の中だけに保存され、開発者が見ることはできません。</p>
+      <p class="meta-line">施行日 2026年12月1日 · 初版</p>
+      <ul class="keypoints">
+        <li><strong>アカウントもサーバーもありません。</strong>氏名・メールアドレス・電話番号をお尋ねせず、作成した内容を開発者へ送信することもありません。</li>
+        <li><strong>データは端末の中だけに。</strong>録音・文字起こし・写真・メモは端末に保存され、開発者はアクセスできません。</li>
+        <li><strong>Google が関わるのは広告と購入だけ。</strong>無料版の広告は Google AdMob、有料の購入は Google Play が処理します。</li>
+      </ul>
+    </div>
+
+    <nav class="card toc" aria-label="目次">
+      <p>目次</p>
+      <ol>
+        <li><a href="#ja-1">01 概要</a></li>
+        <li><a href="#ja-2">02 収集しない情報</a></li>
+        <li><a href="#ja-3">03 端末内にのみ保存されるデータ</a></li>
+        <li><a href="#ja-4">04 外部アプリへの送信</a></li>
+        <li><a href="#ja-5">05 任意機能：ご自身の AI キー</a></li>
+        <li><a href="#ja-6">06 アプリが求める権限</a></li>
+        <li><a href="#ja-7">07 広告（AdMob）</a></li>
+        <li><a href="#ja-8">08 購入（Google Play）</a></li>
+        <li><a href="#ja-9">09 保存期間と削除</a></li>
+        <li><a href="#ja-10">10 子どものプライバシー</a></li>
+        <li><a href="#ja-11">11 利用者の権利</a></li>
+        <li><a href="#ja-12">12 ポリシーの変更</a></li>
+        <li><a href="#ja-13">13 お問い合わせ</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="ja-1">
+      <h2><span class="num">01</span> 概要</h2>
+      <p>YongMa Lab（以下「開発者」）は、Google Play でアプリシリーズ（1〜6番）を提供しています。本ポリシーは、それらのアプリが利用者の情報をどのように扱うかを説明するもので、シリーズのすべてのアプリに共通して適用されます。</p>
+      <p>原則は一つです。<strong>利用者のデータは利用者の端末から出ません。</strong>アプリは端末の中で処理・保存し、開発者はその内容を収集することも受け取ることもありません。</p>
+    </section>
+
+    <section class="card" id="ja-2">
+      <h2><span class="num">02</span> 収集しない情報</h2>
+      <ul>
+        <li><strong>アカウントがありません。</strong>会員登録・ログインの手続きはなく、氏名・メールアドレス・電話番号を求めることもありません。</li>
+        <li><strong>サーバーがありません。</strong>作成した録音・文字起こし・メモ・写真を、開発者や開発者のサーバーへ送信しません。</li>
+        <li><strong>独自の解析ツールを使いません。</strong>利用状況を収集する自前の解析サーバーや追跡 SDK を持ちません。</li>
+      </ul>
+      <p class="note">例外は広告と購入です。この二つは Google が処理し、下記の<strong>07 広告</strong>と<strong>08 購入</strong>で詳しく説明します。</p>
+    </section>
+
+    <section class="card" id="ja-3">
+      <h2><span class="num">03</span> 端末内にのみ保存されるデータ</h2>
+      <p>アプリで作成される次のデータは、利用者の端末のアプリ専用領域にのみ残ります。</p>
+      <ul>
+        <li>音声録音、端末内で作成された文字起こし、会議メモ</li>
+        <li>撮影した写真と、それに付随する情報（撮影時刻・メモ・現場表示など）</li>
+        <li>アプリの設定と端末内の利用記録（本日の録音回数など）</li>
+      </ul>
+      <p>これらが自動で端末外へ送信されることはなく、開発者には閲覧する権限も手段もありません。バックアップを書き出す場合は、利用者がご自身で選んだ保存先（ファイル、Google Drive など）に保存され、そのファイルの管理は利用者と当該サービスに委ねられます。</p>
+    </section>
+
+    <section class="card" id="ja-4">
+      <h2><span class="num">04</span> 外部アプリへの送信 — 利用者が実行したときだけ</h2>
+      <p>MeetLog などの一部のアプリには「AI アプリへ送る」機能があります。利用者がこのボタンや共有を押したときにだけ、OS の共有機能を通じてテキストやファイルが、利用者が選んだ別のアプリ（Claude、ChatGPT、Gemini、KakaoTalk、Slack など）へ渡されます。</p>
+      <ul>
+        <li>送るかどうか、どこへ送るかは利用者が決めます。アプリが代わりに自動で送ることはありません。</li>
+        <li>受け取ったアプリでの取り扱いには、そのサービスのプライバシーポリシーが適用されます。</li>
+        <li>送信したくない場合はボタンを押さなければよく、他の機能はすべてそのまま動作します。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ja-5">
+      <h2><span class="num">05</span> 一部アプリの任意機能 — ご自身の AI キー</h2>
+      <p>MeetLog には、利用者が希望したときだけ有効にする任意機能があります。ご自身の Google Gemini API キーを入力し、その会議の文字起こしの送信に同意した場合に限り、そのテキストが Google の API へ送信されます。</p>
+      <ul>
+        <li>キーは端末のセキュアストレージ（Android Keystore · iOS Keychain）に保管され、開発者はキーも送信内容も確認できません。</li>
+        <li>この機能を有効にしなくても、アプリの基本機能はすべて動作します。</li>
+        <li>Google の無料枠では、入力データがサービス改善に使われる場合があります。アプリは送信前にその旨を表示し、同意を得ます。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ja-6">
+      <h2><span class="num">06</span> アプリが求める権限</h2>
+      <ul class="perms">
+        <li>
+          <p class="perm-name">マイク <span class="perm-code">RECORD_AUDIO</span></p>
+          <p class="perm-use">音声を録音し、端末内で文字に変換します。</p>
+          <p class="perm-deny">拒否した場合、録音・文字起こしのみ利用できません。他の機能は動作します。</p>
+        </li>
+        <li>
+          <p class="perm-name">通知 · フォアグラウンドサービス <span class="perm-code">POST_NOTIFICATIONS · FOREGROUND_SERVICE</span></p>
+          <p class="perm-use">画面を消しても録音を続け、録音中であることを通知で常に知らせます。</p>
+          <p class="perm-deny">拒否すると、画面が消えたときに録音が止まる場合があります。録音中は通知を消しません。</p>
+        </li>
+        <li>
+          <p class="perm-name">カメラ <span class="perm-code">CAMERA</span></p>
+          <p class="perm-use">撮影アプリでのみ使用します。撮影した写真はアプリ専用の領域に保存されます。</p>
+          <p class="perm-deny">拒否した場合、撮影機能のみ利用できません。他の機能は動作します。</p>
+        </li>
+        <li>
+          <p class="perm-name">写真 · ストレージ <span class="perm-code">READ_MEDIA_IMAGES · SAF</span></p>
+          <p class="perm-use">写真の読み込み、バックアップの書き出し・読み込みなど、利用者が操作したときだけアクセスします。</p>
+          <p class="perm-deny">拒否しても、アプリ内で新しく作成したデータは保存され、そのまま利用できます。</p>
+        </li>
+        <li>
+          <p class="perm-name">位置情報（任意） <span class="perm-code">ACCESS_FINE_LOCATION</span></p>
+          <p class="perm-use">現場写真に位置を残すアプリでのみ、利用者が有効にしたときだけ使用します。</p>
+          <p class="perm-deny">拒否または無効にすると写真に位置が入らないだけで、他の機能は動作します。</p>
+        </li>
+      </ul>
+      <p class="note">権限は Android の設定（<strong>アプリ &gt; 権限</strong>）からいつでも取り消せます。取り消すとその機能だけが止まり、すでに端末に保存されたデータは削除されません。</p>
+    </section>
+
+    <section class="card" id="ja-7">
+      <h2><span class="num">07</span> 広告 — Google AdMob</h2>
+      <p>無料版には Google AdMob の広告が表示されます。広告の配信と成果の測定のため、Google は次の情報を収集・利用する場合があります。</p>
+      <ul>
+        <li>広告 ID（AAID）と端末情報</li>
+        <li>アプリ内の操作情報（広告の表示・クリックなど）と診断情報</li>
+        <li>IP アドレスに基づくおおよその位置情報</li>
+      </ul>
+      <p>利用者が作成した録音・文字起こし・写真・メモが広告に使われることはなく、Google へ渡ることもありません。広告は会議が終わり保存が完了した後、最初に開いたときに一度だけ表示され、録音中やアプリの起動・終了時には表示しません。</p>
+      <div class="linkbox">
+        <p>Google の取り扱いについては、次のページをご覧ください。</p>
+        <p><a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Google プライバシー ポリシー</a></p>
+        <p><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a></p>
+      </div>
+      <p class="note">端末の設定で<strong>広告 ID のリセット</strong>や<strong>パーソナライズ広告の無効化</strong>ができます（Android：設定 &gt; Google &gt; 広告）。有料版に切り替えると、アプリは広告を要求しません。</p>
+    </section>
+
+    <section class="card" id="ja-8">
+      <h2><span class="num">08</span> 購入 — Google Play</h2>
+      <p>有料機能（「無制限パス」など）は Google Play のアプリ内課金で処理されます。カード番号や支払い情報は Google が処理し、開発者は収集も保管もしません。</p>
+      <ul>
+        <li>購入履歴は利用者の Google Play アカウントに残ります。</li>
+        <li>アプリを削除して再インストールしても、「購入の復元」で戻せます。</li>
+        <li>返金は Google Play のポリシーと手続きに従います。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ja-9">
+      <h2><span class="num">09</span> 保存期間と削除</h2>
+      <ul>
+        <li>データは端末内にのみあるため、保存期間も利用者が決めます。</li>
+        <li>アプリ内で項目を削除するか、アプリをアンインストールすると、その場で端末から完全に削除されます。</li>
+        <li>開発者側には削除を依頼するアカウントも、サーバー上の複製もありません。</li>
+        <li>バックアップファイルを書き出した場合は、そのファイルをご自身で削除してください。</li>
+        <li>広告・購入に関する情報は、Google のポリシーに従って Google が保持します。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="ja-10">
+      <h2><span class="num">10</span> 子どものプライバシー</h2>
+      <p>本アプリは14歳未満の児童を主な対象としておらず、児童の個人情報を認識して収集することはありません。アカウントもサーバーもないため、児童が入力した内容はその端末内にのみ残り、開発者へ渡ることはありません。</p>
+      <p>保護者の方が端末のデータを消去するには、アプリ内の削除機能を使うか、アプリをアンインストールしてください。その他のご質問は下記の連絡先へお寄せください。</p>
+    </section>
+
+    <section class="card" id="ja-11">
+      <h2><span class="num">11</span> 利用者の権利</h2>
+      <p>利用者はいつでもご自身のデータを確認・書き出し・削除できます。すべて端末内で行えます。開発者はデータを保有していないため、別途の開示・訂正請求の手続きはありません。アプリの動作や本ポリシーについてご説明が必要な場合は、下記までご連絡ください。</p>
+    </section>
+
+    <section class="card" id="ja-12">
+      <h2><span class="num">12</span> ポリシーの変更と施行日</h2>
+      <ul>
+        <li>本ポリシーを変更する場合は、このページに新しい内容と施行日を掲載します。</li>
+        <li>利用者にとって重要な変更は、アプリのアップデート情報でもお知らせします。</li>
+        <li>施行日：<span>2026年12月1日</span> · 以前の版：なし（初版）</li>
+      </ul>
+      <p class="note">このページは一つのアドレスで韓国語・英語・日本語を提供しています。アドレスの末尾に <strong>?lang=ko</strong> または <strong>?lang=en</strong> を付けると、その言語で直接開けます。</p>
+    </section>
+
+    <section class="card" id="ja-13">
+      <h2><span class="num">13</span> お問い合わせ</h2>
+      <div class="contact">
+        <p class="who">YongMa Lab</p>
+        <p class="mail">メール：<a href="mailto:lazyinvesting@naver.com">lazyinvesting@naver.com</a></p>
+      </div>
+      <p class="note">お問い合わせの際にアプリ名を添えていただけると、確認が早くなります。</p>
+    </section>
+
+  </article>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 YongMa Lab</span>
+  <span>GitHub Pages · <a href="https://github.com/susudragon/yongma-lab-legal">susudragon/yongma-lab-legal</a></span>
+</footer>
+
+<noscript>
+  <style>
+    html[data-lang] .doc { display: block !important; }
+    .tabs { display: none !important; }
+  </style>
+</noscript>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function setUrl(lang) {
+    try {
+      var url = new URL(location.href);
+      if (lang === 'ko') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
+  function select(lang, writeUrl) {
+    if (['ko', 'en', 'ja'].indexOf(lang) === -1) lang = 'ko';
+    window.__paint(lang);
+    if (writeUrl) setUrl(lang);
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      select(tab.getAttribute('data-lang-btn'), true);
+      tab.focus();
+    });
+    tab.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(tab), next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      } else if (e.key === 'Home') {
+        e.preventDefault(); next = tabs[0];
+      } else if (e.key === 'End') {
+        e.preventDefault(); next = tabs[tabs.length - 1];
+      }
+      if (next) {
+        select(next.getAttribute('data-lang-btn'), true);
+        next.focus();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
