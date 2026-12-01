@@ -353,6 +353,9 @@
         <li>앱 설정과 기기 안의 사용 기록(오늘 몇 회 녹음했는지 등)</li>
       </ul>
       <p>이 데이터는 자동으로 기기 밖으로 전송되지 않으며, 개발자는 이를 열람할 수 있는 권한이나 통로를 갖지 않습니다. 백업을 내보내는 경우에는 사용자가 직접 고른 위치(예: 내 파일, Google Drive)에 저장되고, 그 파일의 관리 책임은 사용자와 해당 서비스에 있습니다.</p>
+      <h3>PDF 비밀번호와 생체인증 정보는 저장하지 않습니다</h3>
+      <p>워크샷(WorkShot)처럼 사진과 메모를 PDF 한 장으로 묶어 내보내는 앱은 공유 직전에 사용자가 정한 비밀번호로 파일을 잠글 수 있습니다. 이 비밀번호는 개발자의 서버는 물론 <strong>기기 안에도 저장하지 않습니다</strong>. 암호화에 쓰고 바로 버리며, 로그·백업·오류 기록에도 남기지 않습니다. 서버가 없으므로 잊어버린 비밀번호를 되살릴 방법도 없습니다.</p>
+      <p>앱 잠금에 쓰는 지문·얼굴 인증도 마찬가지입니다. 앱은 지문·얼굴 같은 생체정보 자체를 수집·저장·접근하지 않고, 운영체제(Android BiometricPrompt 등)가 인증에 성공했는지 그 결과만 전달받습니다. 앱 잠금용 PIN을 쓰는 앱도 PIN 원문 대신 되돌릴 수 없는 솔트 해시만 기기의 보안 저장소(Keystore · Keychain)에 둡니다.</p>
     </section>
 
     <section class="card" id="ko-4">
@@ -395,7 +398,7 @@
         </li>
         <li>
           <p class="perm-name">사진 · 저장소 <span class="perm-code">READ_MEDIA_IMAGES · SAF</span></p>
-          <p class="perm-use">사진 불러오기, 백업 내보내기·가져오기처럼 사용자가 직접 요청할 때만 접근합니다.</p>
+          <p class="perm-use">사진 불러오기를 제공하는 앱에서만 요청하며, 사진 불러오기·백업 내보내기·가져오기처럼 사용자가 직접 요청할 때만 접근합니다.</p>
           <p class="perm-deny">거부해도 앱 안에서 새로 만든 데이터는 그대로 저장되고 사용할 수 있습니다.</p>
         </li>
         <li>
@@ -404,6 +407,9 @@
           <p class="perm-deny">거부하거나 끄면 사진에 위치가 표시되지 않을 뿐, 다른 기능은 그대로 동작합니다.</p>
         </li>
       </ul>
+      <h3>앱마다 요청하는 권한이 다릅니다</h3>
+      <p>위 목록은 시리즈가 요청할 수 있는 권한 전체이고, 실제로는 앱마다 필요한 것만 요청합니다. <strong>워크샷(WorkShot)</strong>은 앱 안에서만 촬영하고 사진첩을 읽지 않으므로 <strong>사진첩·갤러리 읽기 권한(READ_MEDIA_IMAGES)을 요청하지 않습니다</strong>. 찍은 사진은 앱 전용 공간에만 두고 기기 사진첩(DCIM)은 건드리지 않으며, 사진과 메모를 PDF로 묶은 파일도 사용자가 공유할 때만 기기 밖으로 나갑니다. 반대로 사진첩에서 사진을 불러오는 기능이 있는 앱은 그 기능을 쓸 때만 사진 접근 권한을 요청합니다.</p>
+      <p>앱 잠금을 제공하는 앱은 운영체제에 인증을 요청하는 권한(<strong>USE_BIOMETRIC</strong>)을 선언하지만, 이는 인증을 요청할 뿐 생체정보를 받는 통로가 아닙니다.</p>
       <p class="note">권한은 Android 설정의 <strong>앱 &gt; 권한</strong>에서 언제든 철회할 수 있습니다. 철회하면 해당 기능만 멈추고, 이미 기기에 저장된 데이터는 지워지지 않습니다.</p>
     </section>
 
@@ -537,6 +543,9 @@
         <li>App settings and on-device usage counts (for example, how many recordings you made today)</li>
       </ul>
       <p>None of it is uploaded automatically, and the developer has no permission or channel to read it. If you export a backup, the file is written to the location you choose (for example Files or Google Drive), and that file is then in your hands and subject to that service’s terms.</p>
+      <h3>PDF passwords and biometric data are never stored</h3>
+      <p>Apps such as WorkShot that combine photos and notes into a single PDF can lock the file with a password you choose just before sharing. That password is not stored on a developer server or <strong>on your device</strong>: it is used to encrypt the file and then discarded, and it is never written to logs, backups or crash reports. With no server, a forgotten password cannot be recovered.</p>
+      <p>The same applies to the fingerprint and face recognition used for app lock. The app does not collect, store or access biometric data itself; the operating system (Android BiometricPrompt and its equivalents) performs the check and only reports whether it succeeded. An app that offers an app-lock PIN keeps only a one-way salted hash in the device’s secure storage (Keystore · Keychain), never the PIN itself.</p>
     </section>
 
     <section class="card" id="en-4">
@@ -579,7 +588,7 @@
         </li>
         <li>
           <p class="perm-name">Photos · storage <span class="perm-code">READ_MEDIA_IMAGES · SAF</span></p>
-          <p class="perm-use">Used only when you ask to import a photo or to export or import a backup.</p>
+          <p class="perm-use">Requested only by apps that offer photo import, and used only when you ask to import a photo or to export or import a backup.</p>
           <p class="perm-deny">If denied, data created inside the app is still saved and usable.</p>
         </li>
         <li>
@@ -588,6 +597,9 @@
           <p class="perm-deny">If denied or off, photos simply carry no location; other features are unaffected.</p>
         </li>
       </ul>
+      <h3>Permissions differ from app to app</h3>
+      <p>The list above covers every permission the series may request; each app asks only for what it needs. <strong>WorkShot</strong>, for example, takes photos only inside the app and never reads your gallery, so it <strong>does not request the photo read permission (READ_MEDIA_IMAGES)</strong>. Photos stay in the app’s own storage and the device gallery (DCIM) is left untouched, and a PDF built from photos and notes leaves the device only when you share it. Apps that do offer photo import request photo access only when you use that feature.</p>
+      <p>An app that offers app lock declares the permission to ask the operating system for authentication (<strong>USE_BIOMETRIC</strong>), but that is a request for a check, not a channel through which any biometric data reaches the app.</p>
       <p class="note">You can withdraw any permission at any time in Android settings under <strong>Apps &gt; Permissions</strong>. Withdrawing stops that feature only; data already saved on the device is not deleted.</p>
     </section>
 
@@ -720,6 +732,9 @@
         <li>アプリの設定と端末内の利用記録（本日の録音回数など）</li>
       </ul>
       <p>これらが自動で端末外へ送信されることはなく、開発者には閲覧する権限も手段もありません。バックアップを書き出す場合は、利用者がご自身で選んだ保存先（ファイル、Google Drive など）に保存され、そのファイルの管理は利用者と当該サービスに委ねられます。</p>
+      <h3>PDF のパスワードと生体認証情報は保存しません</h3>
+      <p>WorkShot（ワークショット）のように写真とメモを 1 つの PDF にまとめて書き出すアプリでは、共有の直前に利用者が決めたパスワードでファイルをロックできます。このパスワードは開発者のサーバーはもちろん、<strong>端末内にも保存しません</strong>。暗号化に使ったあとすぐに破棄し、ログ・バックアップ・クラッシュレポートにも残しません。サーバーがないため、忘れたパスワードを復元する方法もありません。</p>
+      <p>アプリロックに使う指紋・顔認証も同様です。アプリは指紋や顔などの生体情報そのものを収集・保存・参照せず、OS（Android BiometricPrompt など）が認証に成功したかどうか、その結果だけを受け取ります。アプリロック用の PIN を用意するアプリも、PIN そのものではなく復元できないソルト付きハッシュのみを端末のセキュアストレージ（Keystore · Keychain）に保管します。</p>
     </section>
 
     <section class="card" id="ja-4">
@@ -762,7 +777,7 @@
         </li>
         <li>
           <p class="perm-name">写真 · ストレージ <span class="perm-code">READ_MEDIA_IMAGES · SAF</span></p>
-          <p class="perm-use">写真の読み込み、バックアップの書き出し・読み込みなど、利用者が操作したときだけアクセスします。</p>
+          <p class="perm-use">写真の読み込みを提供するアプリのみが求め、写真の読み込みやバックアップの書き出し・読み込みなど、利用者が操作したときだけアクセスします。</p>
           <p class="perm-deny">拒否しても、アプリ内で新しく作成したデータは保存され、そのまま利用できます。</p>
         </li>
         <li>
@@ -771,6 +786,9 @@
           <p class="perm-deny">拒否または無効にすると写真に位置が入らないだけで、他の機能は動作します。</p>
         </li>
       </ul>
+      <h3>アプリごとに求める権限は異なります</h3>
+      <p>上記の一覧はシリーズが求める可能性のある権限の全体で、実際にはアプリごとに必要なものだけを求めます。たとえば <strong>WorkShot</strong> はアプリ内でのみ撮影し、フォトライブラリを読みません。そのため<strong>写真の読み取り権限（READ_MEDIA_IMAGES）は求めません</strong>。撮影した写真はアプリ専用の領域にのみ置き、端末のフォトライブラリ（DCIM）には触れず、写真とメモをまとめた PDF も利用者が共有したときにだけ端末外へ出ます。一方、フォトライブラリから写真を読み込む機能があるアプリは、その機能を使うときだけ写真へのアクセス権限を求めます。</p>
+      <p>アプリロックを提供するアプリは、OS に認証を求める権限（<strong>USE_BIOMETRIC</strong>）を宣言しますが、これは認証を求めるものであり、生体情報がアプリへ渡る経路ではありません。</p>
       <p class="note">権限は Android の設定（<strong>アプリ &gt; 権限</strong>）からいつでも取り消せます。取り消すとその機能だけが止まり、すでに端末に保存されたデータは削除されません。</p>
     </section>
 
